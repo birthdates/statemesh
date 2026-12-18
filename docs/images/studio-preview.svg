@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.2" fill="rgba(148,163,184,0.18)"/>
+    </pattern>
+    <marker id="arr" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#475569"/>
+    </marker>
+    <marker id="arrA" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#38bdf8"/>
+    </marker>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect width="1200" height="680" rx="14" fill="#0b0f17" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Topbar -->
+  <rect x="0" y="0" width="1200" height="54" rx="14" fill="#111827"/>
+  <rect x="0" y="40" width="1200" height="14" fill="#111827"/>
+  <line x1="0" y1="54" x2="1200" y2="54" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Brand -->
+  <rect x="18" y="13" width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+  <circle cx="27" cy="22" r="2.6" fill="#fff"/>
+  <circle cx="37" cy="22" r="2.6" fill="#fff"/>
+  <circle cx="32" cy="32" r="2.6" fill="#fff"/>
+  <path d="M27 24.6 L32 29.4 M37 24.6 L32 29.4" stroke="#fff" stroke-width="1.6"/>
+  <text x="56" y="27" fill="#f1f5f9" font-size="14" font-weight="700">StateMesh</text>
+  <text x="56" y="40" fill="#64748b" font-size="10.5">Interactive Statechart &amp; Formal Verifier</text>
+
+  <!-- Center controls -->
+  <rect x="330" y="13" width="230" height="28" rx="7" fill="#0b0f17" stroke="#1e293b"/>
+  <text x="344" y="31" fill="#e2e8f0" font-size="11.5">Payment Checkout Lifecycle</text>
+  <rect x="570" y="13" width="102" height="28" rx="7" fill="#1a2436" stroke="#334155"/>
+  <text x="590" y="31" fill="#e2e8f0" font-size="11.5" font-weight="500">Auto-Layout</text>
+  <rect x="680" y="13" width="70" height="28" rx="7" fill="#1a2436" stroke="#334155"/>
+  <text x="697" y="31" fill="#e2e8f0" font-size="11.5" font-weight="500">+ State</text>
+
+  <!-- Right controls -->
+  <rect x="920" y="14" width="128" height="26" rx="13" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)"/>
+  <circle cx="935" cy="27" r="4" fill="#34d399"/>
+  <text x="946" y="31" fill="#34d399" font-size="11" font-weight="700">Health 100/100</text>
+  <rect x="1060" y="13" width="78" height="28" rx="7" fill="#38bdf8"/>
+  <text x="1080" y="31" fill="#0b1120" font-size="11.5" font-weight="700">Export</text>
+  <rect x="1148" y="13" width="34" height="28" rx="7" fill="#1a2436" stroke="#334155"/>
+  <text x="1160" y="31" fill="#e2e8f0" font-size="12">☀</text>
+
+  <!-- Canvas background -->
+  <rect x="0" y="55" width="840" height="625" fill="url(#dots)"/>
+
+  <!-- Legend -->
+  <rect x="18" y="72" width="320" height="28" rx="8" fill="rgba(17,24,39,0.9)" stroke="#1e293b"/>
+  <circle cx="34" cy="86" r="4" fill="#38bdf8"/><text x="44" y="90" fill="#94a3b8" font-size="10.5">Active</text>
+  <circle cx="102" cy="86" r="4" fill="#34d399"/><text x="112" y="90" fill="#94a3b8" font-size="10.5">Final</text>
+  <circle cx="164" cy="86" r="4" fill="#fb7185"/><text x="174" y="90" fill="#94a3b8" font-size="10.5">Error / Dead-End</text>
+  <circle cx="282" cy="86" r="4" fill="#fbbf24"/><text x="292" y="90" fill="#94a3b8" font-size="10.5">Warning</text>
+
+  <!-- Edges -->
+  <path d="M 190 285 L 252 285" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+  <path d="M 332 256 L 456 172" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#arrA)"/>
+  <path d="M 398 292 L 456 355" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrA)"/>
+  <path d="M 325 314 L 325 446" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrA)"/>
+  <path d="M 528 198 L 528 336" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+  <path d="M 604 365 L 656 226" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+  <path d="M 604 385 L 656 456" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+  <path d="M 656 472 Q 590 465 568 394" stroke="#475569" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Edge Labels -->
+  <g transform="translate(221,285)"><rect x="-26" y="-10" width="52" height="20" rx="5" fill="#111827" stroke="#1e293b"/><text text-anchor="middle" y="3.5" fill="#94a3b8" font-size="9" font-family="monospace">SUBMIT</text></g>
+  <g transform="translate(394,208)"><rect x="-42" y="-10" width="84" height="20" rx="5" fill="#111827" stroke="#38bdf8"/><text text-anchor="middle" y="3.5" fill="#38bdf8" font-size="9" font-family="monospace">RISK_CHECK</text></g>
+  <g transform="translate(528,266)"><rect x="-34" y="-10" width="68" height="20" rx="5" fill="#111827" stroke="#1e293b"/><text text-anchor="middle" y="3.5" fill="#94a3b8" font-size="9" font-family="monospace">AUTH_OK</text></g>
+  <g transform="translate(632,292)"><rect x="-32" y="-10" width="64" height="20" rx="5" fill="#111827" stroke="#1e293b"/><text text-anchor="middle" y="3.5" fill="#94a3b8" font-size="9" font-family="monospace">SUCCEED</text></g>
+  <g transform="translate(634,422)"><rect x="-32" y="-10" width="64" height="20" rx="5" fill="#111827" stroke="#1e293b"/><text text-anchor="middle" y="3.5" fill="#94a3b8" font-size="9" font-family="monospace">DECLINE</text></g>
+  <g transform="translate(325,382)"><rect x="-46" y="-10" width="92" height="20" rx="5" fill="#111827" stroke="#fb7185"/><text text-anchor="middle" y="3.5" fill="#fb7185" font-size="8.5" font-family="monospace">riskScore &gt;= 80</text></g>
+
+  <!-- Nodes -->
+  <!-- Idle -->
+  <g transform="translate(42,256)">
+    <rect width="148" height="58" rx="11" fill="#131c2b" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="0" y="10" width="4" height="38" rx="2" fill="#38bdf8"/>
+    <text x="14" y="25" fill="#f1f5f9" font-size="12.5" font-weight="600">Idle Cart</text>
+    <text x="14" y="43" fill="#64748b" font-size="10" font-family="monospace">● idle</text>
+  </g>
+  <!-- Validating (Active with glow) -->
+  <g transform="translate(252,256)">
+    <rect x="-5" y="-5" width="158" height="68" rx="15" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.35"/>
+    <rect width="148" height="58" rx="11" fill="#131c2b" stroke="#38bdf8" stroke-width="2.2"/>
+    <rect x="0" y="10" width="4" height="38" rx="2" fill="#38bdf8"/>
+    <text x="14" y="25" fill="#f1f5f9" font-size="12.5" font-weight="600">Fraud Check</text>
+    <text x="14" y="43" fill="#38bdf8" font-size="10" font-family="monospace">validating</text>
+  </g>
+  <!-- 3DS -->
+  <g transform="translate(456,140)">
+    <rect width="148" height="58" rx="11" fill="#131c2b" stroke="#334155" stroke-width="1.4"/>
+    <rect x="0" y="10" width="4" height="38" rx="2" fill="#64748b"/>
+    <text x="14" y="25" fill="#f1f5f9" font-size="12.5" font-weight="600">3DS Challenge</text>
+    <text x="14" y="43" fill="#64748b" font-size="10" font-family="monospace">auth_3ds</text>
+  </g>
+  <!-- Charging -->
+  <g transform="translate(456,336)">
+    <rect width="148" height="58" rx="11" fill="#131c2b" stroke="#334155" stroke-width="1.4"/>
+    <rect x="0" y="10" width="4" height="38" rx="2" fill="#64748b"/>
+    <text x="14" y="25" fill="#f1f5f9" font-size="12.5" font-weight="600">Charging Card</text>
+    <text x="14" y="43" fill="#64748b" font-size="10" font-family="monospace">charging</text>
+  </g>
+  <!-- Captured (final) -->
+  <g transform="translate(656,170)">
+    <rect width="148" height="58" rx="11" fill="#131c2b" stroke="#34d399" stroke-width="1.6"/>
+    <rect x="0" y="10" width="4" height="38" rx="2" fill="#34d399"/>
+    <text x="14" y="25" fill="#f1f5f9" font-size="12.5" font-weight="600">Captured</text>
+    <text x="14" y="43" fill="#34d399" font-size="10" font-family="monospace">captured [final]</text>
+  </g>
+  <!-- Retrying -->
+  <g transform="translate(656,446)">
+    <rect width="148" height="58" rx="11" fill="#131c2b" stroke="#334155" stroke-width="1.4"/>
+    <rect x="0" y="10" width="4" height="38" rx="2" fill="#fbbf24"/>
+    <text x="14" y="25" fill="#f1f5f9" font-size="12.5" font-weight="600">Retry Backoff</text>
+    <text x="14" y="43" fill="#64748b" font-size="10" font-family="monospace">retrying</text>
+  </g>
+  <!-- Flagged (error) -->
+  <g transform="translate(252,446)">
+    <rect width="148" height="58" rx="11" fill="#131c2b" stroke="#fb7185" stroke-width="1.6"/>
+    <rect x="0" y="10" width="4" height="38" rx="2" fill="#fb7185"/>
+    <text x="14" y="25" fill="#f1f5f9" font-size="12.5" font-weight="600">Fraud Review</text>
+    <text x="14" y="43" fill="#fb7185" font-size="10" font-family="monospace">flagged [err]</text>
+  </g>
+
+  <!-- Right Docked Panel -->
+  <rect x="840" y="55" width="360" height="625" fill="#0f1623"/>
+  <line x1="840" y1="55" x2="840" y2="680" stroke="#1e293b" stroke-width="1"/>
+  <rect x="841" y="55" width="359" height="40" fill="#111827"/>
+  <line x1="840" y1="95" x2="1200" y2="95" stroke="#1e293b" stroke-width="1"/>
+  <text x="862" y="79" fill="#38bdf8" font-size="11.5" font-weight="600">Simulate</text>
+  <line x1="841" y1="94" x2="930" y2="94" stroke="#38bdf8" stroke-width="2"/>
+  <text x="955" y="79" fill="#94a3b8" font-size="11.5">Verify</text>
+  <text x="1038" y="79" fill="#94a3b8" font-size="11.5">Inspect</text>
+  <text x="1125" y="79" fill="#94a3b8" font-size="11.5">Export</text>
+
+  <!-- Current State card -->
+  <rect x="858" y="112" width="324" height="92" rx="9" fill="#111827" stroke="#1e293b"/>
+  <text x="872" y="132" fill="#94a3b8" font-size="10.5" font-weight="600">CURRENT STATE</text>
+  <rect x="1114" y="119" width="54" height="18" rx="5" fill="rgba(56,189,248,0.16)"/>
+  <text x="1125" y="132" fill="#38bdf8" font-size="9.5" font-weight="700">running</text>
+  <text x="872" y="158" fill="#38bdf8" font-size="16" font-weight="700" font-family="monospace">validating</text>
+  <rect x="872" y="170" width="60" height="24" rx="6" fill="#1a2436" stroke="#334155"/><text x="886" y="186" fill="#e2e8f0" font-size="10.5">◂ Back</text>
+  <rect x="938" y="170" width="74" height="24" rx="6" fill="#1a2436" stroke="#334155"/><text x="949" y="186" fill="#64748b" font-size="10.5">Forward ▸</text>
+  <rect x="1018" y="170" width="58" height="24" rx="6" fill="#1a2436" stroke="#334155"/><text x="1032" y="186" fill="#e2e8f0" font-size="10.5">Reset</text>
+
+  <!-- Events -->
+  <text x="858" y="230" fill="#64748b" font-size="10" font-weight="700">AVAILABLE EVENTS (3)</text>
+  <rect x="858" y="240" width="324" height="48" rx="8" fill="#111827" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="872" y="260" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="monospace">RISK_CHECK</text>
+  <text x="872" y="276" fill="#64748b" font-size="10" font-family="monospace">→ auth_3ds  [riskScore &lt; 80 &amp;&amp; requires3DS]</text>
+  <rect x="1126" y="254" width="44" height="19" rx="5" fill="rgba(52,211,153,0.16)"/>
+  <text x="1135" y="267" fill="#34d399" font-size="9.5" font-weight="700">ready</text>
+
+  <rect x="858" y="296" width="324" height="48" rx="8" fill="#111827" stroke="#1e293b"/>
+  <text x="872" y="316" fill="#94a3b8" font-size="11.5" font-weight="600" font-family="monospace">RISK_CHECK</text>
+  <text x="872" y="332" fill="#64748b" font-size="10" font-family="monospace">→ charging  [riskScore &lt; 80 &amp;&amp; !requires3DS]</text>
+  <rect x="1116" y="310" width="54" height="19" rx="5" fill="rgba(251,191,36,0.16)"/>
+  <text x="1124" y="323" fill="#fbbf24" font-size="9.5" font-weight="700">blocked</text>
+
+  <rect x="858" y="352" width="324" height="48" rx="8" fill="#111827" stroke="#1e293b"/>
+  <text x="872" y="372" fill="#94a3b8" font-size="11.5" font-weight="600" font-family="monospace">RISK_CHECK</text>
+  <text x="872" y="388" fill="#64748b" font-size="10" font-family="monospace">→ flagged   [riskScore &gt;= 80]</text>
+  <rect x="1116" y="366" width="54" height="19" rx="5" fill="rgba(251,191,36,0.16)"/>
+  <text x="1124" y="379" fill="#fbbf24" font-size="9.5" font-weight="700">blocked</text>
+
+  <!-- Context -->
+  <text x="858" y="428" fill="#64748b" font-size="10" font-weight="700">CONTEXT VARIABLES</text>
+  <rect x="858" y="438" width="324" height="34" rx="7" fill="#111827" stroke="#1e293b"/>
+  <text x="872" y="459" fill="#e2e8f0" font-size="11" font-family="monospace">amount</text>
+  <text x="1132" y="459" fill="#38bdf8" font-size="11" font-family="monospace">149.99</text>
+  <rect x="858" y="478" width="324" height="34" rx="7" fill="#111827" stroke="#1e293b"/>
+  <text x="872" y="499" fill="#e2e8f0" font-size="11" font-family="monospace">riskScore</text>
+  <text x="1152" y="499" fill="#38bdf8" font-size="11" font-family="monospace">18</text>
+  <rect x="858" y="518" width="324" height="34" rx="7" fill="#111827" stroke="#1e293b"/>
+  <text x="872" y="539" fill="#e2e8f0" font-size="11" font-family="monospace">requires3DS</text>
+  <rect x="1128" y="525" width="42" height="20" rx="5" fill="rgba(52,211,153,0.16)"/>
+  <text x="1137" y="539" fill="#34d399" font-size="10" font-family="monospace">true</text>
+
+  <!-- History -->
+  <text x="858" y="582" fill="#64748b" font-size="10" font-weight="700">TIME-TRAVEL HISTORY (2)</text>
+  <rect x="858" y="592" width="324" height="28" rx="6" fill="transparent"/>
+  <text x="870" y="610" fill="#64748b" font-size="11" font-family="monospace">#0  INIT → idle</text>
+  <rect x="858" y="624" width="324" height="28" rx="6" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)"/>
+  <text x="870" y="642" fill="#38bdf8" font-size="11" font-weight="600" font-family="monospace">#1  SUBMIT → validating</text>
+</svg>

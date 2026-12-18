@@ -1,0 +1,115 @@
+{
+  "id": "buggy-approval-demo",
+  "name": "Buggy Approval Flow (Diagnostic Demo)",
+  "version": "0.9.0-buggy",
+  "description": "Intentionally flawed workflow showcasing StateMesh formal verification: unreachable state, dead-end trap, livelock cycle, and non-deterministic transitions.",
+  "initialState": "draft",
+  "context": [
+    {
+      "name": "budget",
+      "type": "number",
+      "initial": 5000
+    },
+    {
+      "name": "unusedFlag",
+      "type": "boolean",
+      "initial": false
+    }
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "label": "Draft Request",
+      "kind": "initial",
+      "x": 70,
+      "y": 170
+    },
+    {
+      "id": "review",
+      "label": "Manager Review",
+      "kind": "atomic",
+      "x": 310,
+      "y": 100
+    },
+    {
+      "id": "revision",
+      "label": "Needs Revision",
+      "kind": "atomic",
+      "x": 310,
+      "y": 260
+    },
+    {
+      "id": "stuck_queue",
+      "label": "Stuck Queue",
+      "kind": "atomic",
+      "x": 560,
+      "y": 100
+    },
+    {
+      "id": "legacy_archive",
+      "label": "Legacy Archive",
+      "kind": "atomic",
+      "x": 560,
+      "y": 280
+    },
+    {
+      "id": "ping",
+      "label": "Ping Loop A",
+      "kind": "atomic",
+      "x": 800,
+      "y": 120
+    },
+    {
+      "id": "pong",
+      "label": "Pong Loop B",
+      "kind": "atomic",
+      "x": 800,
+      "y": 260
+    }
+  ],
+  "transitions": [
+    {
+      "id": "b1",
+      "source": "draft",
+      "target": "review",
+      "event": "SUBMIT"
+    },
+    {
+      "id": "b2",
+      "source": "draft",
+      "target": "stuck_queue",
+      "event": "SUBMIT"
+    },
+    {
+      "id": "b3",
+      "source": "review",
+      "target": "revision",
+      "event": "REQUEST_CHANGES"
+    },
+    {
+      "id": "b4",
+      "source": "revision",
+      "target": "review",
+      "event": "RESUBMIT",
+      "guard": "budget > 0"
+    },
+    {
+      "id": "b5",
+      "source": "review",
+      "target": "ping",
+      "event": "ESCALATE"
+    },
+    {
+      "id": "b6",
+      "source": "ping",
+      "target": "pong",
+      "event": "BOUNCE"
+    },
+    {
+      "id": "b7",
+      "source": "pong",
+      "target": "ping",
+      "event": "BOUNCE"
+    }
+  ]
+}

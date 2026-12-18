@@ -1,0 +1,229 @@
+{
+  "id": "payment-checkout",
+  "name": "Payment Checkout Lifecycle",
+  "version": "1.2.0",
+  "description": "Production payment intent workflow with 3DS verification, retry limits, fraud screening, and refund support.",
+  "initialState": "idle",
+  "context": [
+    {
+      "name": "amount",
+      "type": "number",
+      "initial": 149.99,
+      "description": "Order total in USD"
+    },
+    {
+      "name": "retries",
+      "type": "number",
+      "initial": 0,
+      "description": "Failed charge attempts"
+    },
+    {
+      "name": "maxRetries",
+      "type": "number",
+      "initial": 3,
+      "description": "Maximum retry limit"
+    },
+    {
+      "name": "requires3DS",
+      "type": "boolean",
+      "initial": true,
+      "description": "Bank requires 3DS challenge"
+    },
+    {
+      "name": "riskScore",
+      "type": "number",
+      "initial": 18,
+      "description": "Fraud risk score (0-100)"
+    }
+  ],
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle Cart",
+      "kind": "initial",
+      "x": 70,
+      "y": 200,
+      "description": "Awaiting checkout initiation"
+    },
+    {
+      "id": "validating",
+      "label": "Fraud Check",
+      "kind": "atomic",
+      "x": 290,
+      "y": 200,
+      "description": "Risk scoring and card pre-check"
+    },
+    {
+      "id": "auth_3ds",
+      "label": "3DS Challenge",
+      "kind": "atomic",
+      "x": 520,
+      "y": 90,
+      "description": "Customer completes bank 3DS verification"
+    },
+    {
+      "id": "charging",
+      "label": "Charging Card",
+      "kind": "atomic",
+      "x": 520,
+      "y": 280,
+      "description": "Submitting capture request to processor"
+    },
+    {
+      "id": "retrying",
+      "label": "Retry Backoff",
+      "kind": "atomic",
+      "x": 760,
+      "y": 340,
+      "description": "Scheduled retry after transient decline"
+    },
+    {
+      "id": "captured",
+      "label": "Captured",
+      "kind": "final",
+      "x": 800,
+      "y": 120,
+      "description": "Payment captured and receipt issued"
+    },
+    {
+      "id": "flagged",
+      "label": "Fraud Review",
+      "kind": "error",
+      "x": 290,
+      "y": 380,
+      "description": "Blocked for manual compliance review"
+    },
+    {
+      "id": "failed",
+      "label": "Payment Failed",
+      "kind": "error",
+      "x": 1010,
+      "y": 300,
+      "description": "Charge declined or retries exhausted"
+    },
+    {
+      "id": "refunded",
+      "label": "Refunded",
+      "kind": "final",
+      "x": 1020,
+      "y": 120,
+      "description": "Full refund settled to customer"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t1",
+      "source": "idle",
+      "target": "validating",
+      "event": "SUBMIT",
+      "guard": "amount > 0",
+      "actions": [
+        "log(\"Checkout started\")"
+      ]
+    },
+    {
+      "id": "t2",
+      "source": "validating",
+      "target": "flagged",
+      "event": "RISK_CHECK",
+      "guard": "riskScore >= 80",
+      "actions": [
+        "notify(\"Compliance team\")"
+      ]
+    },
+    {
+      "id": "t3",
+      "source": "validating",
+      "target": "auth_3ds",
+      "event": "RISK_CHECK",
+      "guard": "riskScore < 80 && requires3DS",
+      "actions": [
+        "sendChallenge()"
+      ]
+    },
+    {
+      "id": "t4",
+      "source": "validating",
+      "target": "charging",
+      "event": "RISK_CHECK",
+      "guard": "riskScore < 80 && !requires3DS",
+      "actions": [
+        "createCharge()"
+      ]
+    },
+    {
+      "id": "t5",
+      "source": "auth_3ds",
+      "target": "charging",
+      "event": "AUTH_OK",
+      "actions": [
+        "attachToken()"
+      ]
+    },
+    {
+      "id": "t6",
+      "source": "auth_3ds",
+      "target": "failed",
+      "event": "AUTH_FAIL",
+      "actions": [
+        "log(\"3DS rejected\")"
+      ]
+    },
+    {
+      "id": "t7",
+      "source": "charging",
+      "target": "captured",
+      "event": "SUCCEED",
+      "actions": [
+        "issueReceipt()"
+      ]
+    },
+    {
+      "id": "t8",
+      "source": "charging",
+      "target": "retrying",
+      "event": "DECLINE",
+      "guard": "retries < maxRetries",
+      "actions": [
+        "inc retries"
+      ]
+    },
+    {
+      "id": "t9",
+      "source": "charging",
+      "target": "failed",
+      "event": "DECLINE",
+      "guard": "retries >= maxRetries",
+      "actions": [
+        "notify(\"Payment failed\")"
+      ]
+    },
+    {
+      "id": "t10",
+      "source": "retrying",
+      "target": "charging",
+      "event": "RETRY",
+      "actions": [
+        "log(\"Retrying charge\")"
+      ]
+    },
+    {
+      "id": "t11",
+      "source": "retrying",
+      "target": "failed",
+      "event": "CANCEL",
+      "actions": [
+        "log(\"Customer canceled\")"
+      ]
+    },
+    {
+      "id": "t12",
+      "source": "captured",
+      "target": "refunded",
+      "event": "REFUND",
+      "actions": [
+        "issueRefund()"
+      ]
+    }
+  ]
+}

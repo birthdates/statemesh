@@ -1,0 +1,50 @@
+{
+  "name": "statemesh",
+  "version": "1.0.0",
+  "description": "Interactive Finite State Machine & Workflow Engine Studio with formal verification, safe guard AST evaluation, time-travel simulation, test generation, and multi-target codegen.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "statemesh": "./dist-cli/cli/index.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && npm run build:cli",
+    "build:web": "vite build",
+    "build:cli": "tsc -p tsconfig.cli.json && chmod +x dist-cli/cli/index.js",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "verify:examples": "node dist-cli/cli/index.js verify examples/payment-checkout.json && node dist-cli/cli/index.js verify examples/oauth2-pkce.json && node dist-cli/cli/index.js verify examples/ci-deployment-gate.json"
+  },
+  "keywords": [
+    "state-machine",
+    "statechart",
+    "fsm",
+    "formal-verification",
+    "workflow",
+    "simulator",
+    "codegen",
+    "developer-tool"
+  ],
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^2.1.8",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

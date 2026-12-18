@@ -1,0 +1,147 @@
+{
+  "id": "ci-deployment-gate",
+  "name": "CI/CD Deployment Gate",
+  "version": "2.1.0",
+  "description": "Progressive canary release pipeline with automated health gates, manual approval, and automatic rollback.",
+  "initialState": "queued",
+  "context": [
+    {
+      "name": "testsGreen",
+      "type": "boolean",
+      "initial": true
+    },
+    {
+      "name": "approvals",
+      "type": "number",
+      "initial": 2
+    },
+    {
+      "name": "errorRate",
+      "type": "number",
+      "initial": 0.2
+    },
+    {
+      "name": "isHotfix",
+      "type": "boolean",
+      "initial": false
+    }
+  ],
+  "states": [
+    {
+      "id": "queued",
+      "label": "Queued",
+      "kind": "initial",
+      "x": 60,
+      "y": 190
+    },
+    {
+      "id": "building",
+      "label": "Building & Testing",
+      "kind": "atomic",
+      "x": 270,
+      "y": 190
+    },
+    {
+      "id": "awaiting_approval",
+      "label": "Approval Gate",
+      "kind": "atomic",
+      "x": 490,
+      "y": 90
+    },
+    {
+      "id": "canary",
+      "label": "Canary (10%)",
+      "kind": "atomic",
+      "x": 710,
+      "y": 190
+    },
+    {
+      "id": "rolling_back",
+      "label": "Rolling Back",
+      "kind": "atomic",
+      "x": 710,
+      "y": 340
+    },
+    {
+      "id": "production",
+      "label": "Production (100%)",
+      "kind": "final",
+      "x": 960,
+      "y": 190
+    },
+    {
+      "id": "aborted",
+      "label": "Aborted",
+      "kind": "error",
+      "x": 490,
+      "y": 340
+    }
+  ],
+  "transitions": [
+    {
+      "id": "c1",
+      "source": "queued",
+      "target": "building",
+      "event": "START_BUILD"
+    },
+    {
+      "id": "c2",
+      "source": "building",
+      "target": "canary",
+      "event": "BUILD_DONE",
+      "guard": "testsGreen && isHotfix",
+      "actions": [
+        "notify(\"Hotfix fast-track\")"
+      ]
+    },
+    {
+      "id": "c3",
+      "source": "building",
+      "target": "awaiting_approval",
+      "event": "BUILD_DONE",
+      "guard": "testsGreen && !isHotfix"
+    },
+    {
+      "id": "c4",
+      "source": "building",
+      "target": "aborted",
+      "event": "BUILD_FAIL"
+    },
+    {
+      "id": "c5",
+      "source": "awaiting_approval",
+      "target": "canary",
+      "event": "APPROVE",
+      "guard": "approvals >= 2"
+    },
+    {
+      "id": "c6",
+      "source": "awaiting_approval",
+      "target": "aborted",
+      "event": "REJECT"
+    },
+    {
+      "id": "c7",
+      "source": "canary",
+      "target": "production",
+      "event": "PROMOTE",
+      "guard": "errorRate < 1.0"
+    },
+    {
+      "id": "c8",
+      "source": "canary",
+      "target": "rolling_back",
+      "event": "HEALTH_ALERT",
+      "guard": "errorRate >= 1.0",
+      "actions": [
+        "triggerRollback()"
+      ]
+    },
+    {
+      "id": "c9",
+      "source": "rolling_back",
+      "target": "aborted",
+      "event": "ROLLBACK_DONE"
+    }
+  ]
+}

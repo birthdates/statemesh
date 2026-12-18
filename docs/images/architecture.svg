@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <rect width="1100" height="300" rx="14" fill="#0b0f17" stroke="#1e293b" stroke-width="2"/>
+  <text x="36" y="42" fill="#f1f5f9" font-size="16" font-weight="700">StateMesh Architecture</text>
+  <text x="36" y="62" fill="#64748b" font-size="12">Pure zero-dependency core engine powering both the interactive React Studio and CI CLI</text>
+
+  <!-- Box 1: Expression Parser -->
+  <rect x="36" y="96" width="210" height="164" rx="11" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="36" y="96" width="210" height="6" rx="3" fill="#38bdf8"/>
+  <text x="54" y="130" fill="#38bdf8" font-size="11" font-weight="700" font-family="monospace">src/core/expression.ts</text>
+  <text x="54" y="156" fill="#f1f5f9" font-size="13.5" font-weight="700">Safe Guard AST Engine</text>
+  <text x="54" y="182" fill="#94a3b8" font-size="11.5">• Tokenizer &amp; RD Parser</text>
+  <text x="54" y="202" fill="#94a3b8" font-size="11.5">• Zero eval() / safe exec</text>
+  <text x="54" y="222" fill="#94a3b8" font-size="11.5">• Variable ref extraction</text>
+  <text x="54" y="242" fill="#94a3b8" font-size="11.5">• Boolean, math, in ops</text>
+
+  <!-- Box 2: Verifier -->
+  <rect x="278" y="96" width="220" height="164" rx="11" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="278" y="96" width="220" height="6" rx="3" fill="#fb7185"/>
+  <text x="296" y="130" fill="#fb7185" font-size="11" font-weight="700" font-family="monospace">src/core/verifier.ts</text>
+  <text x="296" y="156" fill="#f1f5f9" font-size="13.5" font-weight="700">Formal Static Verifier</text>
+  <text x="296" y="182" fill="#94a3b8" font-size="11.5">• BFS reachability &amp; paths</text>
+  <text x="296" y="202" fill="#94a3b8" font-size="11.5">• Tarjan SCC livelock check</text>
+  <text x="296" y="222" fill="#94a3b8" font-size="11.5">• Dead-end &amp; trap detection</text>
+  <text x="296" y="242" fill="#94a3b8" font-size="11.5">• Non-determinism + score</text>
+
+  <!-- Box 3: Simulator -->
+  <rect x="530" y="96" width="215" height="164" rx="11" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="530" y="96" width="215" height="6" rx="3" fill="#34d399"/>
+  <text x="548" y="130" fill="#34d399" font-size="11" font-weight="700" font-family="monospace">src/core/simulator.ts</text>
+  <text x="548" y="156" fill="#f1f5f9" font-size="13.5" font-weight="700">Simulation &amp; Fuzzing</text>
+  <text x="548" y="182" fill="#94a3b8" font-size="11.5">• Immutable snapshot log</text>
+  <text x="548" y="202" fill="#94a3b8" font-size="11.5">• Time-travel undo/redo</text>
+  <text x="548" y="222" fill="#94a3b8" font-size="11.5">• Context action mutations</text>
+  <text x="548" y="242" fill="#94a3b8" font-size="11.5">• Seeded random walks</text>
+
+  <!-- Box 4: Outputs -->
+  <rect x="777" y="96" width="287" height="74" rx="11" fill="#111827" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="795" y="122" fill="#818cf8" font-size="11" font-weight="700" font-family="monospace">src/App.tsx  +  GraphCanvas.tsx</text>
+  <text x="795" y="146" fill="#f1f5f9" font-size="13" font-weight="700">Interactive React Web Studio</text>
+  <text x="795" y="161" fill="#64748b" font-size="10.5">Drag, pan, zoom, auto-layout, live editing</text>
+
+  <rect x="777" y="186" width="287" height="74" rx="11" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="795" y="212" fill="#fbbf24" font-size="11" font-weight="700" font-family="monospace">src/cli/index.ts  +  codegen/testgen</text>
+  <text x="795" y="236" fill="#f1f5f9" font-size="13" font-weight="700">CI CLI &amp; Multi-Target Codegen</text>
+  <text x="795" y="251" fill="#64748b" font-size="10.5">TS, Python, Mermaid, DOT, Vitest, Node</text>
+
+  <!-- Arrows -->
+  <path d="M 246 178 L 278 178" stroke="#475569" stroke-width="2" fill="none"/>
+  <path d="M 498 178 L 530 178" stroke="#475569" stroke-width="2" fill="none"/>
+  <path d="M 745 148 L 777 135" stroke="#6366f1" stroke-width="2" fill="none"/>
+  <path d="M 745 208 L 777 222" stroke="#fbbf24" stroke-width="2" fill="none"/>
+</svg>

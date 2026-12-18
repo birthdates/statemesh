@@ -1,0 +1,170 @@
+{
+  "id": "oauth2-pkce",
+  "name": "OAuth2 PKCE Auth Flow",
+  "version": "1.0.0",
+  "description": "Standards-compliant OAuth 2.0 Authorization Code with PKCE flow including token refresh and revocation.",
+  "initialState": "signed_out",
+  "context": [
+    {
+      "name": "stateValid",
+      "type": "boolean",
+      "initial": true,
+      "description": "CSRF state parameter matches"
+    },
+    {
+      "name": "tokenExpired",
+      "type": "boolean",
+      "initial": false,
+      "description": "Access token has expired"
+    },
+    {
+      "name": "refreshRetries",
+      "type": "number",
+      "initial": 0,
+      "description": "Token refresh attempts"
+    }
+  ],
+  "states": [
+    {
+      "id": "signed_out",
+      "label": "Signed Out",
+      "kind": "initial",
+      "x": 70,
+      "y": 180
+    },
+    {
+      "id": "redirecting",
+      "label": "Redirecting to IdP",
+      "kind": "atomic",
+      "x": 290,
+      "y": 180
+    },
+    {
+      "id": "exchanging",
+      "label": "Exchanging Code",
+      "kind": "atomic",
+      "x": 520,
+      "y": 180
+    },
+    {
+      "id": "authenticated",
+      "label": "Authenticated",
+      "kind": "atomic",
+      "x": 760,
+      "y": 110
+    },
+    {
+      "id": "refreshing",
+      "label": "Refreshing Token",
+      "kind": "atomic",
+      "x": 760,
+      "y": 290
+    },
+    {
+      "id": "revoked",
+      "label": "Session Revoked",
+      "kind": "final",
+      "x": 1010,
+      "y": 110
+    },
+    {
+      "id": "auth_error",
+      "label": "Auth Error",
+      "kind": "error",
+      "x": 520,
+      "y": 340
+    }
+  ],
+  "transitions": [
+    {
+      "id": "o1",
+      "source": "signed_out",
+      "target": "redirecting",
+      "event": "LOGIN",
+      "actions": [
+        "generatePkceVerifier()"
+      ]
+    },
+    {
+      "id": "o2",
+      "source": "redirecting",
+      "target": "exchanging",
+      "event": "CALLBACK",
+      "guard": "stateValid",
+      "actions": [
+        "verifyCodeChallenge()"
+      ]
+    },
+    {
+      "id": "o3",
+      "source": "redirecting",
+      "target": "auth_error",
+      "event": "CALLBACK",
+      "guard": "!stateValid",
+      "actions": [
+        "log(\"CSRF mismatch\")"
+      ]
+    },
+    {
+      "id": "o4",
+      "source": "exchanging",
+      "target": "authenticated",
+      "event": "TOKEN_OK",
+      "actions": [
+        "set tokenExpired = false",
+        "set refreshRetries = 0"
+      ]
+    },
+    {
+      "id": "o5",
+      "source": "exchanging",
+      "target": "auth_error",
+      "event": "TOKEN_ERR"
+    },
+    {
+      "id": "o6",
+      "source": "authenticated",
+      "target": "refreshing",
+      "event": "EXPIRE",
+      "guard": "refreshRetries < 2",
+      "actions": [
+        "set tokenExpired = true",
+        "inc refreshRetries"
+      ]
+    },
+    {
+      "id": "o7",
+      "source": "authenticated",
+      "target": "revoked",
+      "event": "LOGOUT",
+      "actions": [
+        "revokeToken()"
+      ]
+    },
+    {
+      "id": "o8",
+      "source": "refreshing",
+      "target": "authenticated",
+      "event": "REFRESH_OK",
+      "guard": "tokenExpired",
+      "actions": [
+        "set tokenExpired = false"
+      ]
+    },
+    {
+      "id": "o9",
+      "source": "refreshing",
+      "target": "auth_error",
+      "event": "REFRESH_FAIL"
+    },
+    {
+      "id": "o10",
+      "source": "auth_error",
+      "target": "signed_out",
+      "event": "RESET",
+      "actions": [
+        "set refreshRetries = 0"
+      ]
+    }
+  ]
+}
